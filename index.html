@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raid Effort for WoW Forever</title>
+<meta name="description" content="See at a glance who put in the effort in a WoW Forever raid, from a Warcraft Logs report or a combat log.">
+<meta property="og:title" content="Raid Effort for WoW Forever">
+<meta property="og:description" content="Who carried the raid, and who slacked.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1113">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; font-src https://cdn.jsdelivr.net; connect-src 'self' https://dpaste.com https://www.warcraftlogs.com https://forever.warcraftlogs.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="app.css?v=dc2f1fdc">
+</head>
+<body>
+<main id="home">
+  <button id="signout" class="plain" hidden>Sign out</button>
+  <section>
+    <h1>Raid Effort</h1>
+    <p class="lead">Who carried the raid, and who slacked</p>
+    <div id="drop">
+      <form id="openform"><label for="link" class="sr">Warcraft Logs link</label><input id="link" placeholder="Paste a Warcraft Logs link" autocomplete="off" spellcheck="false"><button class="go">Open</button></form>
+      <p class="alt"><button id="pick" class="plain">Use a log file</button><button id="help" class="plain" aria-expanded="false" aria-controls="where">Where is it?</button></p>
+      <input id="file" type="file" accept=".txt" hidden>
+      <div id="where" hidden>
+        <p class="path"><code id="path">C:\Program Files (x86)\World of Warcraft\_forever_\Logs</code><button id="copypath">Copy</button></p>
+        <p>Nothing there? Turn on Advanced Combat Logging in the Network options and type <code>/combatlog</code> before the raid.</p>
+      </div>
+    </div>
+    <div id="busy" hidden role="status"><div class="track"><i id="fill"></i></div><span id="what"></span></div>
+    <p id="error" role="alert" hidden></p>
+    <div id="choose" hidden></div>
+  </section>
+</main>
+<div id="view" hidden>
+  <header>
+    <div><h1 id="title"></h1><p id="sub"></p></div>
+    <span class="gap"></span>
+    <button id="back">New raid</button>
+    <button id="share" class="go" hidden>Get link</button>
+  </header>
+  <div id="bar">
+    <div id="pages" class="seg" role="group" aria-label="Page"><button id="pranking" aria-pressed="true">Raiders</button><button id="pfix" aria-pressed="false">To fix</button></div>
+    <label><span class="sr">Boss</span><select id="boss"></select></label>
+    <div id="roles" class="seg" role="group" aria-label="Role"></div>
+    <button id="how" class="plain">How is effort scored?</button>
+  </div>
+  <div id="ranking">
+    <table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div id="fix" hidden></div>
+  <aside id="panel" hidden aria-label="Raider"></aside>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<dialog id="dialog" aria-labelledby="dtitle">
+  <h2 id="dtitle"></h2><p id="dtext"></p>
+  <p class="path" id="drow" hidden><input id="dlink" readonly aria-label="Link"><button id="dcopy" class="go">Copy</button></p>
+  <p class="end"><button id="dok" class="go" hidden>Create link</button><button id="dclose">Close</button></p>
+</dialog>
+<dialog id="howto" aria-labelledby="htitle">
+  <h2 id="htitle">How effort is scored</h2>
+  <p>Item level doesn't count, and neither does damage or healing. Raiders are compared with others in the same role, in the same pulls.</p>
+  <dl>
+    <dt>40%</dt><dd><b>Active</b> Time spent casting or using abilities while alive</dd>
+    <dt>35%</dt><dd><b>Prepared</b> Flask or elixir, food, weapon oil and enchants</dd>
+    <dt>15%</dt><dd><b>Alive</b> Time alive during boss pulls</dd>
+    <dt>10%</dt><dd><b>Potions</b> Potions, runes and stones; every second pull is full marks</dd>
+  </dl>
+  <p>It can't see jobs like kiting, calling or standing in for someone, so ask before you judge.</p>
+  <p class="end"><button id="hclose">Close</button></p>
+</dialog>
+<script src="wcl.js?v=c9b179d4"></script>
+<script src="report.js?v=4710f95d"></script>
+<script src="score.js?v=7c4dcbb9"></script>
+<script src="app.js?v=5c1f13c8"></script>
+</body>
+</html>
